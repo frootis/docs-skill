@@ -12,6 +12,8 @@ All notable changes to this skill are documented here. Format loosely follows [K
 ### Added
 - Guardrails for two real edge cases found in testing: no-git-repo projects (auto-detect and the post-write commit step both degrade gracefully instead of assuming git exists), and ambiguous glob matches when updating a living doc (asks which file is canonical instead of guessing).
 - A second worked example (`examples/feature-doc-example.md`) showing the living-doc update-in-place + changelog pattern, alongside the existing session-log example.
+- A one-sentence rationale for the Mermaid-diagram requirement in SKILL.md, and an explicit iterate-on-failure instruction on the Quality Checklist (fix the gap or mark it, don't hand back a doc with a silent known issue).
+- `TESTING.md`: what's actually been manually verified (3 scenarios), what hasn't (no automated eval suite, no cross-model testing), and known limitations stated as design decisions rather than left implicit.
 - This changelog.
 
 ## 1.0.0 — 2026-07-02

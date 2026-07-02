@@ -81,6 +81,10 @@ Or just say it naturally: "document this session," "create a feature doc for X,"
 
 No subcommand for adding a document type — `DOC_STANDARD.md` is plain markdown. Add a row to its Document Types table and the skill picks it up on the next run. See the "Adding a Type" section in [templates/DOC_STANDARD.default.md](templates/DOC_STANDARD.default.md).
 
+## Testing
+
+What's actually been verified vs. not yet tested (no automated eval suite, no cross-model verification) is stated plainly in [TESTING.md](TESTING.md).
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).

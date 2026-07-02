@@ -6,7 +6,7 @@ user-invocable: true
 
 # /docs — Project Documentation System
 
-Evidence-first documentation that stays current. Creates new docs or updates existing ones. Every claim cites code. Every doc includes a Mermaid diagram. The body always reflects current state; the changelog captures history.
+Evidence-first documentation that stays current. Creates new docs or updates existing ones. Every claim cites code. Every doc includes a Mermaid diagram, because a diagram catches a structural claim a sentence can hide — a component with no incoming arrow, a step that isn't actually reachable. The body always reflects current state; the changelog captures history.
 
 ## Modes
 
@@ -68,3 +68,5 @@ Before finishing any doc:
 - [ ] Changelog entry added (for feature/architecture updates)
 - [ ] Related docs linked in frontmatter
 - [ ] Git committed (if applicable)
+
+If a doc fails any of these, fix it before finishing — re-read the relevant source, correct the section, re-check. Don't hand back a doc with a known gap and a note about it; the gap either gets fixed or gets an explicit `⚠️ UNVERIFIED`/`⚠️ STALE` marker and a stated reason.
