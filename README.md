@@ -4,11 +4,32 @@ A Claude Code skill that writes and maintains project documentation — session 
 
 Every claim cites a file and line. Every doc includes a diagram. Feature and architecture docs stay current across sessions instead of accumulating as stale one-off notes.
 
-See [examples/session-log-example.md](examples/session-log-example.md) for real output.
+See [examples/session-log-example.md](examples/session-log-example.md) and [examples/feature-doc-example.md](examples/feature-doc-example.md) for real output.
 
 ## Why
 
 Most AI-generated documentation drifts from the truth the moment the code changes, or invents details that sound plausible but were never verified. This skill enforces a "find it, cite it, then write it" sequence, and marks anything it couldn't verify instead of guessing. Full behavior spec, including the discipline this is built on, is in [SKILL.md](SKILL.md).
+
+## Repo Layout
+
+```
+docs-skill/
+├── SKILL.md                        entry point Claude reads first — mode table + core rules
+├── templates/
+│   ├── session-log.md              read only when producing a session log
+│   ├── feature.md                  read only when producing a feature doc
+│   ├── architecture.md
+│   ├── decision.md
+│   ├── ideation.md
+│   └── DOC_STANDARD.default.md     bootstrap template for projects with no doc standard yet
+├── reference/
+│   ├── doc-standard-guide.md       full detection/bootstrap procedure
+│   ├── frontmatter.md              default frontmatter schema
+│   └── mermaid-patterns.md         diagram conventions
+└── examples/                       real generated output, for evaluating before you install
+```
+
+`SKILL.md` stays small on purpose — Claude reads it first, then pulls in exactly the template or reference file the current task needs, not all of them every time.
 
 ## What it does
 
@@ -30,7 +51,7 @@ It also adapts to *your* project instead of forcing its own taxonomy: if your pr
 
 ```bash
 git clone <this-repo-url> /tmp/docs-skill
-cp -r /tmp/docs-skill/SKILL.md /tmp/docs-skill/templates ~/.claude/skills/docs/
+cp -r /tmp/docs-skill/SKILL.md /tmp/docs-skill/templates /tmp/docs-skill/reference ~/.claude/skills/docs/
 ```
 
 Restart Claude Code (or start a new session). `/docs` is now available in every project.
@@ -59,6 +80,10 @@ Or just say it naturally: "document this session," "create a feature doc for X,"
 ## Extending the taxonomy
 
 No subcommand for adding a document type — `DOC_STANDARD.md` is plain markdown. Add a row to its Document Types table and the skill picks it up on the next run. See the "Adding a Type" section in [templates/DOC_STANDARD.default.md](templates/DOC_STANDARD.default.md).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

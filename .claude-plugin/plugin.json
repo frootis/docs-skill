@@ -1,7 +1,7 @@
 {
   "name": "docs",
   "description": "Evidence-first project documentation — session logs, feature docs, architecture docs, decision records, and ideation docs. Adapts to a project's own doc taxonomy if one exists, or bootstraps one if it doesn't.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Kurt Miller"
   },
