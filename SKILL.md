@@ -10,6 +10,8 @@ Evidence-first documentation that stays current. Creates new docs or updates exi
 
 ## Modes
 
+These are the 5 built-in types. A project's own `docs/DOC_STANDARD.md` (see Doc Standard below) can add more — this table is the default, not a ceiling.
+
 | Mode | Command | Creates/Updates | Location |
 |------|---------|-----------------|----------|
 | **session** | `/docs session [slug]` | Always creates new | `docs/sessions/YYYYMMDD-slug.md` |
@@ -29,32 +31,24 @@ When invoked without a mode (`/docs` or "document this"), detect the right mode:
 
 ## Project Location
 
-Docs are written to the **current project's** `docs/` directory. If no `docs/` directory exists, ask Kurt where to put them. If the project context is ambiguous (e.g., working on global ~/.claude/ config), ask which project should own the doc.
+Docs are written to the **current project's** `docs/` directory. If the project context is ambiguous (e.g., working on global ~/.claude/ config), ask which project should own the doc.
 
-Create subdirectories as needed: `docs/sessions/`, `docs/features/`, `docs/architecture/`, `docs/decisions/`, `docs/ideation/`.
+## Doc Standard
 
-## Pioneer Mesh Compliance
+Every project has an implicit or explicit **doc standard** — the document types, their directories, and required frontmatter. Before writing anything, find it. Re-read it fresh on every invocation; it's a living file, not something to cache or memorize.
 
-When working in the pioneer-mesh repo (`~/Documents/pioneers/`), conform to the ratified DOC_STANDARD (`protocol/DOC_STANDARD.md`):
+1. Look for a standard file, in order: `docs/DOC_STANDARD.md`, `protocol/DOC_STANDARD.md`, `.docs-standard.md`.
+2. **Found one** → read its "Document Types" table and "Required Frontmatter" section. Use those type names, directories, and frontmatter fields *instead of* this skill's defaults below. The defaults in this file only apply when no project standard exists.
+3. **No standard file, but `docs/` already has subdirectories** (e.g. `guides/`, `runbooks/`, `postmortems/`) → infer the mapping for this one doc from what's already there. Don't silently turn that inference into a permanent policy — ask Kurt if he wants it formalized into a `DOC_STANDARD.md` (see #4).
+4. **No standard file, no `docs/` directory at all** → new project. Offer to generate `docs/DOC_STANDARD.md` from `templates/DOC_STANDARD.default.md` (the 5 built-in types below, as an editable starting point). If declined, fall back to the 5 built-in types for this session only — write nothing to disk beyond the requested doc.
 
-- Add `network: xtanium` to frontmatter
-- Use `cross_reference` instead of `related` in frontmatter
-- Use `session-log` as the type value instead of `session`
-- Include `tags` as lowercase hyphenated strings
-- Respect the full DOC_STANDARD directory structure (`docs/specs/`, `docs/guides/`, `docs/proposals/`, `docs/protocols/`, `docs/status/`, `docs/research/`, `docs/notes/`, `docs/vision/`) when Kurt requests a doc type that maps to one of those directories
+**Extending the standard:** there's no subcommand for adding a type — `DOC_STANDARD.md` is plain markdown. Add a row to its Document Types table and the skill picks it up next time it's read. If Kurt asks for a type that isn't in the table, ask whether to map it to the closest existing type or add a new row (with his confirmation) before proceeding.
 
-Pioneer mesh frontmatter example:
-```yaml
----
-title: Knox Vision Pipeline Stabilization
-type: session-log
-author: Kurt Miller + Claude (Opus 4.6)
-date: 2026-04-18
-tags: [knox, vision, gemini, pipeline]
-network: xtanium
-cross_reference: [20260414-knox-face-admin.md]
----
-```
+**Types with no dedicated template** (custom rows in a project's standard) get this generic shape:
+- Title
+- Context — why this doc exists, what prompted it
+- Content — the substance, structured however fits
+- What's Next — forward-looking actions or open questions
 
 ## Evidence-First Discipline
 
@@ -76,7 +70,7 @@ This is the core principle. Borrowed from Guide-Frame's Absolute Truthfulness ru
 
 ## Frontmatter Standard
 
-Every doc starts with this YAML frontmatter:
+**Default only** — used when the project has no `DOC_STANDARD.md` of its own (see Doc Standard above). Every doc starts with this YAML frontmatter:
 
 ```yaml
 ---
@@ -169,6 +163,12 @@ related: []
 
 [Only decisions that aren't captured in a feature doc or ADR. If a decision is significant enough, create a `/docs decision` instead and link to it.]
 
+## Key Learnings
+
+[Optional — omit entirely if nothing generalizable came out of this session. Only include a pattern, gotcha, or validated/invalidated assumption that would apply beyond this specific work.]
+
+- **[Pattern]**: [One sentence, generalizable] — *Confidence: X/10*
+
 ## What's Next
 
 - [ ] [Concrete next step]
@@ -183,6 +183,7 @@ related: []
 - Session logs are **thin** — 50-100 lines max. The feature docs carry the comprehensive detail.
 - Every significant feature touched should have a feature doc. If it doesn't exist, create one.
 - Don't duplicate content that belongs in a feature doc.
+- If a Key Learning is captured, offer to save it as a memory — Claude Code's built-in auto-memory is always available regardless of project. If the project also has its own `memory/learnings.md` convention, offer to append there too in its existing format. Never save automatically or for every session; only offer when something actually generalizes, and only after confirming with Kurt.
 
 ---
 
@@ -509,6 +510,7 @@ flowchart TD
 ## Quality Checklist
 
 Before finishing any doc:
+- [ ] Checked for a project `DOC_STANDARD.md` and followed it (or used defaults if none exists)
 - [ ] Frontmatter is complete (all fields filled)
 - [ ] At least one Mermaid diagram included
 - [ ] File citations for technical claims (`file:line`)
