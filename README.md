@@ -83,7 +83,7 @@ No subcommand for adding a document type — `DOC_STANDARD.md` is plain markdown
 
 ## Testing
 
-What's actually been verified vs. not yet tested (no automated eval suite, no cross-model verification) is stated plainly in [TESTING.md](TESTING.md).
+`evals/evals.json` defines 3 real evals, run and independently graded against actual output — 16/17 expectations passed. What's verified vs. still untested (cross-model behavior, multi-session drift, the confirmation-gate in a live multi-turn session) is stated plainly in [TESTING.md](TESTING.md).
 
 ## Changelog
 
