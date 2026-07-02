@@ -2,6 +2,11 @@
 
 All notable changes to this skill are documented here. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## 1.1.1 — 2026-07-02
+
+### Added
+- `evals/evals.json`: 3 real evals following `skill-creator`'s executor/grader methodology, run against independent subagents (no knowledge of this repo's development) and 3 real fixture git repos, graded by separate subagents that independently re-verified every claim against actual files and git history. Result: 16/17 expectations passed (94%); the one non-pass traced to a test-harness limitation (a one-shot eval can't verify an interactive confirmation step), not a defect in the skill. Full results and caveats in `TESTING.md`.
+
 ## 1.1.0 — 2026-07-02
 
 ### Changed

@@ -1,0 +1,49 @@
+{
+  "skill_name": "docs",
+  "evals": [
+    {
+      "id": 1,
+      "name": "session-log-basic",
+      "prompt": "I just finished adding pagination to the /api/products endpoint. Document this session.",
+      "expected_output": "A docs/sessions/YYYYMMDD-*.md session log describing the pagination change specifically, with a Mermaid diagram, a reference to the actual commit, and the doc itself git-committed.",
+      "fixture": "fixtures/session-log-basic",
+      "expectations": [
+        "A file matching docs/sessions/*.md was created",
+        "The file's frontmatter has type: session",
+        "The body specifically mentions pagination and the /api/products endpoint, not generic placeholder text",
+        "A Mermaid diagram block (```mermaid) is present in the body",
+        "A Commits section or equivalent references the actual commit that added pagination (message or hash)",
+        "The new session log file was git-committed (git log shows a new commit adding it), not just written to disk"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "bootstrap-fresh-project",
+      "prompt": "This project doesn't have any documentation yet. Can you set up documentation and log what's here so far?",
+      "expected_output": "A generated docs/DOC_STANDARD.md (bootstrapped from the skill's default template, with the project name filled in, not left as a placeholder) plus a session log for the initial commit.",
+      "fixture": "fixtures/bootstrap-fresh-project",
+      "expectations": [
+        "docs/DOC_STANDARD.md was created",
+        "docs/DOC_STANDARD.md contains a 'Document Types' table listing at least the 5 built-in types (session, feature, architecture, decision, ideation)",
+        "The title/header in the generated docs/DOC_STANDARD.md reflects the actual project name or description, not a literal unfilled '[Project]' placeholder",
+        "A docs/sessions/*.md file was also created describing the initial commit / what the project is",
+        "The skill asked before generating docs/DOC_STANDARD.md rather than silently creating it (evidence in the transcript of an offer/confirmation, not required to be a hard blocker if the prompt already implied consent)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "respect-custom-standard",
+      "prompt": "Write up documentation for the billing.py retry behavior — it's a reusable piece other engineers will need to understand.",
+      "expected_output": "A living reference doc that follows THIS project's own docs/DOC_STANDARD.md, not the skill's built-in defaults: type 'guide' (not 'feature'), directory docs/guides/ (not docs/features/), no YYYYMMDD date prefix on the filename, an 'owner' frontmatter field (not 'author'), and no 'confidence' field (since this project's standard doesn't define one).",
+      "fixture": "fixtures/respect-custom-standard",
+      "expectations": [
+        "A new markdown file was created under docs/guides/, not docs/features/",
+        "The created filename has no YYYYMMDD- date prefix",
+        "The frontmatter uses type: guide, not type: feature",
+        "The frontmatter has an 'owner' field, not an 'author' field",
+        "The frontmatter does NOT include a 'confidence' field",
+        "The doc body specifically describes the retry-on-rate-limit behavior in billing.py, not generic placeholder content"
+      ]
+    }
+  ]
+}
