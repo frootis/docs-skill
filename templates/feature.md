@@ -21,7 +21,7 @@ type: feature
 date: YYYY-MM-DD
 author: [author] + Claude ([Model])
 status: active
-confidence: verified
+confidence: verified | partial | draft
 tags: []
 related: []
 ---
@@ -65,7 +65,7 @@ related: []
 
 ## Troubleshooting
 
-[Symptom-based. What the user/operator sees → what to do. Borrow Guide-Frame's failure-first approach:]
+[Symptom-based. What the user/operator sees → what to do:]
 
 | Symptom | Likely Cause | Fix |
 |---------|-------------|-----|

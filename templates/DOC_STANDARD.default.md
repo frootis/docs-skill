@@ -53,7 +53,7 @@ Date prefix is the creation date for living docs (feature/architecture) or the e
 
 ## Adding a Type
 
-Add a row to the Document Types table above — name, directory, mutability, purpose. That's the whole process; the skill reads this file fresh every time it runs. A type with no dedicated template in `/docs`'s built-in modes gets this generic fallback shape:
+Add a row to the Document Types table above — name, directory, mutability, purpose. That's the whole process; the skill reads this file fresh every time it runs. Optionally add a Template column naming one of the built-in types (session, feature, architecture, decision, ideation) to reuse its structure; otherwise a custom type gets this generic fallback shape:
 
 - Title
 - Context — why this doc exists, what prompted it

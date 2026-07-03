@@ -22,6 +22,8 @@ These 5 are the built-in defaults. A project's own doc standard (see below) can 
 
 Read only the template file for the mode being produced — each is self-contained (Purpose, When, File naming, Steps, the markdown Template, and mode-specific Rules).
 
+File names and frontmatter dates use today's real date — get it from `date +%Y-%m-%d`, never assume it.
+
 When invoked without a mode (`/docs` or "document this"), detect the right one:
 
 1. If this is a git repo, run `git log --oneline -20` and `git diff --stat HEAD~5 HEAD` to see what happened. If it isn't (no commits yet, or a non-git project), skip straight to asking what was worked on.
@@ -43,7 +45,7 @@ Short version: look for `docs/DOC_STANDARD.md`, `protocol/DOC_STANDARD.md`, or `
 
 ## Evidence-First Discipline
 
-The core principle, borrowed from Guide-Frame's Absolute Truthfulness rule. For every claim: **find** the code, config, or output that supports it; **cite** it (`file:line` or `file:line-line`); **write** the documentation grounded in that evidence. Never think → write → hope there's evidence.
+The core principle. For every claim: **find** the code, config, or output that supports it; **cite** it (`file:line` or `file:line-line`); **write** the documentation grounded in that evidence. Never think → write → hope there's evidence.
 
 Confidence markers: no marker = verified in code. `⚠️ UNVERIFIED` = reasonable inference, not confirmed. `⚠️ STALE` = doc says X, code now shows Y. Can't find evidence → write `NOT FOUND` and move on. An honest gap beats a fabricated claim.
 
@@ -53,7 +55,7 @@ Default frontmatter schema: [reference/frontmatter.md](reference/frontmatter.md)
 
 ## After Writing Any Doc
 
-1. If this is a git repo: `git add docs/[path]`, then `git commit -m "docs: [brief description]"`. If it isn't a git repo, say so and leave the file on disk — don't fail the whole operation over a missing commit.
+1. If this is a git repo: `git add docs/[path]`, then `git commit -m "docs: [brief description]" -- docs/[path]`. The pathspec form commits only the doc — anything else the user has staged stays staged and untouched. If it isn't a git repo, say so and leave the file on disk — don't fail the whole operation over a missing commit.
 2. If a feature doc was created or updated, mention it in the session log.
 3. If a decision was recorded, link to it from related feature/architecture docs.
 

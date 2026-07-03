@@ -15,7 +15,7 @@ type: decision
 date: YYYY-MM-DD
 author: [author] + Claude ([Model])
 status: accepted | superseded | deprecated
-confidence: verified
+confidence: verified | partial | draft
 tags: []
 related: []
 superseded_by: null

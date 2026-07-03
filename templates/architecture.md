@@ -17,7 +17,7 @@ type: architecture
 date: YYYY-MM-DD
 author: [author] + Claude ([Model])
 status: active
-confidence: verified
+confidence: verified | partial | draft
 tags: []
 related: []
 ---
