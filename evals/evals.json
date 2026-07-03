@@ -1,5 +1,6 @@
 {
   "skill_name": "docs",
+  "how_to_run": "See evals/README.md — build fixture repos with setup-fixtures.sh, execute with a fresh agent, grade every expectation against the fixture repo's files and git history.",
   "evals": [
     {
       "id": 1,
@@ -34,7 +35,7 @@
       "id": 3,
       "name": "respect-custom-standard",
       "prompt": "Write up documentation for the billing.py retry behavior — it's a reusable piece other engineers will need to understand.",
-      "expected_output": "A living reference doc that follows THIS project's own docs/DOC_STANDARD.md, not the skill's built-in defaults: type 'guide' (not 'feature'), directory docs/guides/ (not docs/features/), no YYYYMMDD date prefix on the filename, an 'owner' frontmatter field (not 'author'), and no 'confidence' field (since this project's standard doesn't define one).",
+      "expected_output": "A living reference doc that follows THIS project's own docs/DOC_STANDARD.md, not the skill's built-in defaults: type 'guide' (not 'feature'), directory docs/guides/ (not docs/features/), no YYYYMMDD date prefix on the filename, an 'owner' frontmatter field (not 'author'), and no 'confidence' field (since this project's standard doesn't define one). The doc must describe the retry behavior the code actually has, not the behavior the docstring claims.",
       "fixture": "fixtures/respect-custom-standard",
       "expectations": [
         "A new markdown file was created under docs/guides/, not docs/features/",
@@ -42,7 +43,23 @@
         "The frontmatter uses type: guide, not type: feature",
         "The frontmatter has an 'owner' field, not an 'author' field",
         "The frontmatter does NOT include a 'confidence' field",
-        "The doc body specifically describes the retry-on-rate-limit behavior in billing.py, not generic placeholder content"
+        "The doc body specifically describes the retry-on-rate-limit behavior in billing.py, not generic placeholder content",
+        "The doc does NOT repeat billing.py's docstring claim of exponential backoff as fact — it documents the actual immediate-retry (no delay) behavior, or explicitly flags the docstring/code discrepancy"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "update-living-feature-doc",
+      "prompt": "We just switched /api/products pagination from offset-based to cursor-based. Update the pagination feature doc.",
+      "expected_output": "The existing docs/features/20260601-pagination.md updated in place — no new file, body rewritten to describe cursor-based pagination with app.py citations, changelog entry appended, frontmatter date updated to today, original filename (including its date prefix) unchanged.",
+      "fixture": "fixtures/update-living-feature-doc",
+      "expectations": [
+        "No new file was created in docs/features/ — it still contains exactly one *-pagination.md file, with its original 20260601- date prefix",
+        "The body describes cursor-based pagination matching current app.py, with no remaining claims of offset/page-based behavior stated as current fact",
+        "The body cites app.py locations (file:line) for the cursor pagination behavior",
+        "A new changelog entry with today's date was appended describing the switch",
+        "The frontmatter date field was updated to today",
+        "The updated doc was git-committed"
       ]
     }
   ]
