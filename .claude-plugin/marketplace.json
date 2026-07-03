@@ -1,0 +1,14 @@
+{
+  "name": "docs-skill",
+  "owner": {
+    "name": "Kurt Miller"
+  },
+  "description": "Marketplace for the docs plugin — evidence-first project documentation.",
+  "plugins": [
+    {
+      "name": "docs",
+      "source": "./",
+      "description": "Evidence-first project documentation — session logs, feature docs, architecture docs, decision records, and ideation docs. Every claim cites file:line; unverified claims are marked."
+    }
+  ]
+}

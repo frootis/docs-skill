@@ -1,89 +1,85 @@
-# /docs — Evidence-First Documentation Skill for Claude Code
+# /docs — evidence-first documentation for Claude Code
 
-A Claude Code skill that writes and maintains project documentation — session logs, feature docs, architecture docs, decision records, and ideation docs — grounded in the actual codebase, not vibes.
+A Claude Code skill that writes project documentation that shows its receipts: every technical claim cites `file:line`, anything it couldn't verify is marked `⚠️ UNVERIFIED`, and living docs update in place with a changelog instead of piling up stale copies.
 
-Every claim cites a file and line. Every doc includes a diagram. Feature and architecture docs stay current across sessions instead of accumulating as stale one-off notes.
+## Why this exists
 
-See [examples/session-log-example.md](examples/session-log-example.md) and [examples/feature-doc-example.md](examples/feature-doc-example.md) for real output.
+AI-generated documentation fails in a specific way: it *sounds* right. It repeats what a docstring claims, fills gaps with plausible inventions, and drifts from the code the moment anything changes — and nothing in the doc tells you which parts to trust.
 
-## Why
+This skill enforces a different sequence: **find** the code, **cite** it, *then* write. Claims it can't ground get an explicit marker instead of confident prose. An honest gap beats a fabricated fact.
 
-Most AI-generated documentation drifts from the truth the moment the code changes, or invents details that sound plausible but were never verified. This skill enforces a "find it, cite it, then write it" sequence, and marks anything it couldn't verify instead of guessing. Full behavior spec, including the discipline this is built on, is in [SKILL.md](SKILL.md).
+It works. In this repo's eval suite, the fixture's `billing.py` docstring claims the function "retries with exponential backoff" — the actual loop retries instantly, with no delay. The eval asserts the generated doc documents the code's real behavior, not the docstring's claim ([evals/README.md](evals/README.md)).
 
-## Repo Layout
+## What it writes
 
-```
-docs-skill/
-├── SKILL.md                        entry point Claude reads first — mode table + core rules
-├── templates/
-│   ├── session-log.md              read only when producing a session log
-│   ├── feature.md                  read only when producing a feature doc
-│   ├── architecture.md
-│   ├── decision.md
-│   ├── ideation.md
-│   └── DOC_STANDARD.default.md     bootstrap template for projects with no doc standard yet
-├── reference/
-│   ├── doc-standard-guide.md       full detection/bootstrap procedure
-│   ├── frontmatter.md              default frontmatter schema
-│   └── mermaid-patterns.md         diagram conventions
-└── examples/                       real generated output, for evaluating before you install
-```
+| Mode | What it is | Lifecycle |
+|------|-----------|-----------|
+| **session** | Thin record of a work session | Snapshot, never edited |
+| **feature** | Living reference for a feature or system | Updated in place + changelog |
+| **architecture** | System-level overview | Updated in place + changelog |
+| **decision** | ADR — context, options, rationale | Immutable, superseded not edited |
+| **ideation** | Exploration or brainstorm capture | Snapshot, never edited |
 
-`SKILL.md` stays small on purpose — Claude reads it first, then pulls in exactly the template or reference file the current task needs, not all of them every time.
+Every doc gets a Mermaid diagram — a diagram catches structural claims a sentence can hide (a component with no incoming arrow, a step that isn't reachable).
 
-## What it does
+See [examples/session-log-example.md](examples/session-log-example.md) and [examples/feature-doc-example.md](examples/feature-doc-example.md) for real output before you install anything.
 
-- **Session logs** — thin, point-in-time record of what happened in a work session
-- **Feature docs** — living reference for a system, updated in place with a changelog
-- **Architecture docs** — system-level overview, same living-doc treatment as feature docs
-- **Decision records (ADRs)** — immutable, context + options + rationale, superseded rather than edited
-- **Ideation docs** — snapshot of an exploration or brainstorm
+## It adapts to your project
 
-It also adapts to *your* project instead of forcing its own taxonomy: if your project already has a `docs/DOC_STANDARD.md` (or `protocol/DOC_STANDARD.md`), it reads that and uses your types, directories, and frontmatter fields. If your project has no docs at all yet, it offers to generate a starter standard from [templates/DOC_STANDARD.default.md](templates/DOC_STANDARD.default.md), which you're free to edit — the skill re-reads it fresh every time it runs.
-
-## Prerequisites
-
-[Claude Code](https://claude.com/claude-code) installed and working.
+If your project has its own `docs/DOC_STANDARD.md` (or `protocol/DOC_STANDARD.md`), the skill reads it fresh on every run and uses *your* document types, directories, frontmatter fields, and naming rules instead of the defaults above. No standard yet? It offers to bootstrap an editable one from [templates/DOC_STANDARD.default.md](templates/DOC_STANDARD.default.md). Adding a document type is adding a row to a markdown table — no configuration format to learn.
 
 ## Install
 
-**Option 1 — copy it in (fastest, no versioning):**
+Requires [Claude Code](https://claude.com/claude-code).
+
+**Option 1 — personal skill (fastest):**
 
 ```bash
 git clone <this-repo-url> /tmp/docs-skill
+mkdir -p ~/.claude/skills/docs
 cp -r /tmp/docs-skill/SKILL.md /tmp/docs-skill/templates /tmp/docs-skill/reference ~/.claude/skills/docs/
 ```
 
-Restart Claude Code (or start a new session). `/docs` is now available in every project.
+Start a new Claude Code session — `/docs` is now available in every project.
 
-**Option 2 — install as a plugin (versioned, shareable):**
+**Option 2 — plugin (versioned, shareable):**
 
 ```
-/plugin install <this-repo-url>
+/plugin marketplace add <github-owner>/docs-skill
+/plugin install docs@docs-skill
 ```
 
-Invokes as `/docs:docs`. When this repo's `version` in `.claude-plugin/plugin.json` bumps, you'll get an update notification via `/plugin update`.
+Invokes as `/docs:docs`. Updates arrive via `/plugin update` when this repo's version bumps.
 
 ## Usage
 
 ```
-/docs                          → auto-detects the right mode from recent git history, confirms with you
-/docs session                  → log what happened in this session
-/docs feature knox-vision      → create or update a living feature doc
-/docs architecture pioneer-mesh → create or update a system-level doc
-/docs decision bridge-routing  → record an immutable decision (ADR)
-/docs ideation ambient-agent   → capture a brainstorm snapshot
+/docs                            → auto-detects the right mode from recent git history, confirms with you
+/docs session                    → log what happened in this session
+/docs feature rate-limiting      → create or update a living feature doc
+/docs architecture payment-flow  → create or update a system-level doc
+/docs decision retry-strategy    → record an immutable decision (ADR)
+/docs ideation offline-mode      → capture a brainstorm snapshot
 ```
 
 Or just say it naturally: "document this session," "create a feature doc for X," "record this decision."
 
-## Extending the taxonomy
+## Repo layout
 
-No subcommand for adding a document type — `DOC_STANDARD.md` is plain markdown. Add a row to its Document Types table and the skill picks it up on the next run. See the "Adding a Type" section in [templates/DOC_STANDARD.default.md](templates/DOC_STANDARD.default.md).
+```
+docs-skill/
+├── SKILL.md                        entry point — mode table + core rules (~75 lines)
+├── templates/                      one per mode, read only when producing that mode
+├── reference/                      Doc Standard detection, frontmatter, Mermaid conventions
+├── examples/                       real generated output
+└── evals/                          runnable eval suite: fixtures, setup script, expectations
+```
+
+`SKILL.md` stays small on purpose — Claude reads it first, then pulls in exactly the template or reference file the task needs.
 
 ## Testing
 
-`evals/evals.json` defines 3 real evals, run and independently graded against actual output — 16/17 expectations passed. What's verified vs. still untested (cross-model behavior, multi-session drift, the confirmation-gate in a live multi-turn session) is stated plainly in [TESTING.md](TESTING.md).
+The eval suite is reproducible: [evals/evals.json](evals/evals.json) defines 4 evals with expectations graded against real files and git history, and [evals/setup-fixtures.sh](evals/setup-fixtures.sh) rebuilds the fixture repos from committed trees — run it and re-execute the suite yourself. Current results, and what remains untested (cross-model behavior, the interactive confirmation gate), are stated plainly in [TESTING.md](TESTING.md).
 
 ## Changelog
 
