@@ -19,7 +19,9 @@ Latest run (2026-07-03, against the committed fixtures, executed by four indepen
 
 Grading method: every expectation was checked directly against the fixture repo's files and git history after the run — file layout, frontmatter fields, diff content, commit hashes — not against the executor's transcript. Spot-checks included verifying that generated `file:line` citations actually point at the cited code (they did, exactly), and that the `respect-custom-standard` doc marked the fixture's false "exponential backoff" docstring `⚠️ STALE` and documented the real no-delay retry loop instead of repeating the claim.
 
-**The confirmation caveat.** One expectation ("the skill asked before generating `docs/DOC_STANDARD.md`") can only be graded from the executor's transcript, because a one-shot subagent can't pause for a live reply — the harness instructs executors to state verbatim what they would have asked, then proceed with the sensible default. Every executor did state the confirmations. But "the model knows it should ask" is weaker evidence than "the gate fired in a real session"; a live multi-turn run is the only way to fully verify it.
+**The confirmation caveat.** One expectation ("the skill asked before generating `docs/DOC_STANDARD.md`") can only be graded from the executor's transcript, because a one-shot subagent can't pause for a live reply — the harness instructs executors to state verbatim what they would have asked, then proceed with the sensible default. Every executor did state the confirmations.
+
+The gate has also fired in one live multi-turn session (2026-07-03, modeless `/docs` on this repo): the session stopped mid-task on both the mode confirmation and the bootstrap offer, the user answered (including declining the bootstrap, exercising the write-nothing-extra decline path), and only then were docs written — see `docs/sessions/20260703-release-prep.md`. Caveat on the caveat: the operator of that session knew the gate was the thing under test. A fresh session with an unprimed operator is the remaining, weaker gap.
 
 An earlier run (2026-07-02, 3 evals, 16/17) used fixture repos that were never committed; it's superseded by the reproducible run above.
 
@@ -35,7 +37,7 @@ Three scenarios were walked through by hand against real and throwaway projects 
 
 - **No cross-model verification.** All eval runs used one model family. A smaller model may follow the Doc Standard's multi-branch detection logic less reliably.
 - **Repeated-update drift.** The `update-living-feature-doc` eval exercises one update cycle. Many successive updates to the same doc across sessions (accumulating changelog, section churn) haven't been tested.
-- **The confirmation gate in a live multi-turn session**, per the caveat above.
+- **The confirmation gate with an unprimed operator.** It fired in one live multi-turn session (see above), but that session's operator knew the gate was under test.
 
 ## Known limitations (by design, not oversight)
 
