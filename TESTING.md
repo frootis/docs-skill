@@ -41,5 +41,5 @@ Three scenarios were walked through by hand against real and throwaway projects 
 
 ## Known limitations (by design, not oversight)
 
-- **Audience-tiered doc systems aren't supported.** A project organized by reading level (CTO / admin / developer / end-user) uses a different taxonomy axis than this skill's type-based model. The skill won't force a wrong mapping — it asks — but it won't generate a correct one on its own.
+- **Audience-tiered doc systems aren't supported out of the box.** A project organized by reading level (CTO / admin / developer / end-user) uses a different taxonomy axis than this skill's type-based model. The skill won't force a wrong mapping — it asks — but it won't generate a correct one on its own. The supported path is declarative: the project states its tiers as types in a `DOC_STANDARD.md` (Guide-Frame ships such a template as `prompts/DOC_STANDARD.template.md`). That path follows directly from the Doc Standard mechanism but has not itself been eval-tested yet.
 - **No validation that a project's custom `DOC_STANDARD.md` is well-formed.** If a standard file has a malformed or ambiguous Document Types table, behavior depends on how well the model can parse the intent, not on any schema check.
